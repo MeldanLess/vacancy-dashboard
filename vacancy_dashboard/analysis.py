@@ -244,6 +244,21 @@ def question_geography(frame: pd.DataFrame) -> tuple[QuestionResult, plt.Figure]
         names = ", ".join(f"«{name}»" for name in small["Группа"])
         text += f" Для групп {names} наблюдений меньше {MIN_GROUP_SIZE} — их медиана шумная."
 
+    # Московская область в группе «Регионы» — это московский рынок труда в
+    # пригороде: зарплаты там московские, а город формально не Москва. Без
+    # этой оговорки медиана регионов выглядит выше, чем у городов-миллионников,
+    # и это выглядит ошибкой, хотя это правда.
+    agglomeration = usable[usable["city"].str.contains("Московская область", na=False)]
+    if len(agglomeration) >= MIN_GROUP_SIZE:
+        share = len(agglomeration) / len(usable) * 100
+        text += (
+            f" При этом {len(agglomeration)} вакансий из выборки — из Московской "
+            f"области ({share:.0f} %): это пригороды Москвы с московскими "
+            "зарплатами, и из-за них медиана «Регионов» выше, чем у "
+            "городов-миллионников. По названию города московскую агломерацию "
+            "не отделить — для этого нужен другой разрез данных."
+        )
+
     return (
         QuestionResult(
             key="geography",
@@ -262,26 +277,33 @@ def question_geography(frame: pd.DataFrame) -> tuple[QuestionResult, plt.Figure]
 
 
 def question_experience(frame: pd.DataFrame) -> tuple[QuestionResult, plt.Figure]:
-    """Медиана по уровню должности и доля удалённой работы."""
+    """Медиана по требуемому опыту и доля удалённой работы.
+
+    Опыт берётся из поля `experience` — это собственная классификация hh.ru,
+    заполненная у подавляющего большинства вакансий. Разбор уровня по
+    названию («Senior», «Junior») остаётся вторым сигналом: он реже, зато
+    привычнее читателю.
+    """
     usable = clean.salary_frame(frame)
-    grades = [grade for grade in config.GRADE_ORDER if grade != config.GRADE_UNKNOWN]
-    unknown_count = int((frame["grade"] == config.GRADE_UNKNOWN).sum())
+    unknown_count = int((frame["experience"] == config.EXPERIENCE_UNKNOWN).sum())
 
     rows = []
-    for grade in grades:
-        subset = usable[usable["grade"] == grade]
-        all_at_grade = frame[frame["grade"] == grade]
-        if all_at_grade.empty:
-            # Уровня нет в выборке: строка была бы нулевой и мешала читать
+    for experience in config.EXPERIENCE_ORDER:
+        subset = usable[usable["experience"] == experience]
+        all_at_experience = frame[frame["experience"] == experience]
+        if all_at_experience.empty:
+            # Группы нет в выборке: строка была бы нулевой и мешала читать
             # остальные.
             continue
-        remote_share = (all_at_grade["work_format"] == config.WORK_FORMATS["REMOTE"]).mean() * 100
+        remote_share = (
+            all_at_experience["work_format"] == config.WORK_FORMATS["REMOTE"]
+        ).mean() * 100
         median = round(float(subset["salary_net"].median()), -2) if len(subset) else None
         rows.append(
             {
-                "Уровень": grade,
+                "Опыт": experience,
                 "Вакансий": len(subset),
-                "Всего": len(all_at_grade),
+                "Всего": len(all_at_experience),
                 "Медиана, ₽": median,
                 "Удалённо, %": round(remote_share, 1),
             }
@@ -290,41 +312,43 @@ def question_experience(frame: pd.DataFrame) -> tuple[QuestionResult, plt.Figure
 
     figure = charts.experience_chart(table, len(usable))
 
-    junior = (
-        table[table["Уровень"] == "Junior"]["Медиана, ₽"]
-        if not table.empty
-        else pd.Series(dtype="float64")
-    )
-    senior = (
-        table[table["Уровень"] == "Senior"]["Медиана, ₽"]
-        if not table.empty
-        else pd.Series(dtype="float64")
-    )
+    medians = {
+        row["Опыт"]: row["Медиана, ₽"]
+        for _, row in table.iterrows()
+        if pd.notna(row.get("Медиана, ₽"))
+    }
+    first = medians.get(config.EXPERIENCE_ORDER[0], 0.0)
+    last = medians.get(config.EXPERIENCE_ORDER[-1], 0.0)
+
     text = (
-        f"Уровень должности удалось определить по названию у {len(frame) - unknown_count} "
-        f"вакансий из {len(frame)}; в {unknown_count} он не назван — их медиана отдельно "
-        "не считается, потому что «не указан» — это не уровень."
+        f"Требуемый опыт указывает сама hh.ru — поле `experience`; в {unknown_count} "
+        f"вакансиях из {len(frame)} оно не заполнено, и их медиана отдельно не "
+        "считается: «не указан» — это не уровень опыта."
     )
-    junior_value = float(junior.iloc[0]) if not junior.empty and pd.notna(junior.iloc[0]) else 0.0
-    senior_value = float(senior.iloc[0]) if not senior.empty and pd.notna(senior.iloc[0]) else 0.0
-    if junior_value > 0 and senior_value > 0:
-        ratio = senior_value / junior_value
+    if first and last:
         text += (
-            f" Медиана у senior — {money(senior_value)}, у junior — "
-            f"{money(junior_value)}: разрыв {_ratio(ratio)} раза."
+            f" Медиана у «{config.EXPERIENCE_ORDER[-1]}» — {money(last)}, "
+            f"у «{config.EXPERIENCE_ORDER[0]}» — {money(first)}: "
+            f"разрыв {_ratio(last / first)} раза."
         )
+    grade_known = len(frame) - int((frame["grade"] == config.GRADE_UNKNOWN).sum())
+    text += (
+        f" Уровень в названии вакансии удалось разобрать у {grade_known} вакансий "
+        f"из {len(frame)} — это второй, более грубый сигнал, и он назван в "
+        "названии, а не проставлен отдельно."
+    )
     if not table.empty:
         best_remote = table.loc[table["Удалённо, %"].idxmax()]
         remote_count = _vacancies_genitive(int(best_remote["Всего"]))
         text += (
-            f" Больше всего удалённой работы — на уровне «{best_remote['Уровень']}» "
+            f" Больше всего удалённой работы — в группе «{best_remote['Опыт']}» "
             f"({percent(float(best_remote['Удалённо, %']))} из {remote_count})."
         )
         small = table[table["Всего"] < MIN_GROUP_SIZE]
         if not small.empty:
-            names = ", ".join(f"«{name}»" for name in small["Уровень"])
+            names = ", ".join(f"«{name}»" for name in small["Опыт"])
             text += (
-                f" Для уровней {names} вакансий меньше {MIN_GROUP_SIZE} — "
+                f" В группах {names} вакансий меньше {MIN_GROUP_SIZE} — "
                 "эти доли и медианы показывают шум, а не рынок."
             )
     text += " Зарплаты, как и везде в этом проекте, — нижние границы вилок «от»."

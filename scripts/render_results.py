@@ -108,16 +108,26 @@ def build_body(
     collected_at: date,
     text: str,
     pages: int,
+    params_note: str = "",
 ) -> str:
     """Тело раздела «Результаты» — без заголовка.
 
     Заголовок живёт в README уже на месте, а скрипт вписывает между маркерами
     только тело: иначе при каждом прогоне в README появлялся бы второй
     заголовок «Результаты».
+
+    `params_note` — дополнительные условия выборки: «только с зарплатой»,
+    «за последние N дней». Без них в разделе не видно, по каким правилам
+    собраны числа, а это половина правды о любой выборке.
     """
+    header = (
+        f"_Срез собран {format_date(collected_at)}. "
+        f"Поисковый запрос: `{text}`, страниц запрошено: {pages}"
+    )
+    if params_note:
+        header += f"; {params_note}"
     parts = [
-        f"_Срез собран {format_date(collected_at)}. Поисковый запрос: `{text}`, "
-        f"страниц запрошено: {pages}._",
+        f"{header}._",
         "",
         summary_table(summary),
         "",
@@ -138,10 +148,12 @@ def build_body(
         "",
         "**Ограничения, о которых стоит помнить, читая эти числа.** Зарплаты — нижние",
         "границы вилок «от», а не фактические предложения. Группы меньше 30 наблюдений —",
-        "шум, а не характеристика рынка: они перечислены в тексте ответа. Признаки «стек»",
-        "и «уровень» разобраны из текста, поэтому доля вакансий, где признак удалось",
-        "определить, показана рядом с каждым ответом. И это один срез: рынок меняется",
-        "между двумя выгрузками, и динамику видно только внутри одной из них.",
+        "шум, а не характеристика рынка: они перечислены в тексте ответа. Требуемый опыт",
+        "указывает сама hh.ru, а технологии найдены в полном описании вакансии и в",
+        "ключевых навыках hh.ru — но по названию должности понять стек всё ещё нельзя.",
+        "И это один срез: рынок меняется между двумя выгрузками, а hh.ru не отдаёт",
+        "глубже двадцати страниц, поэтому выборка — это новейшие вакансии, а не весь",
+        "рынок.",
         "",
     ]
     return "\n".join(parts)
@@ -153,9 +165,16 @@ def build_section(
     collected_at: date,
     text: str,
     pages: int,
+    params_note: str = "",
 ) -> str:
     """Собирает раздел «Результаты» целиком — с заголовком."""
-    return "\n".join(["## Результаты", "", build_body(summary, results, collected_at, text, pages)])
+    return "\n".join(
+        [
+            "## Результаты",
+            "",
+            build_body(summary, results, collected_at, text, pages, params_note),
+        ]
+    )
 
 
 # Маркеры, между которыми в README живёт автоматический раздел.
@@ -197,6 +216,11 @@ def main(argv: list[str] | None = None) -> int:
         help="Дата среза в формате ГГГГ-ММ-ДД. По умолчанию — время файла выгрузки.",
     )
     parser.add_argument("--figures-dir", default="docs/figures", help="Куда сложить графики.")
+    parser.add_argument(
+        "--params-note",
+        default="",
+        help="Дополнительные условия выборки для заголовка раздела.",
+    )
     parser.add_argument("--output", default=None, help="Файл для записи. Без него — на экран.")
     parser.add_argument(
         "--write-readme",
@@ -231,7 +255,7 @@ def main(argv: list[str] | None = None) -> int:
         collected_at = datetime.fromtimestamp(source.stat().st_mtime).date()
 
     summary = analysis.dataset_summary(frame)
-    section = build_section(summary, results, collected_at, args.text, args.pages)
+    section = build_section(summary, results, collected_at, args.text, args.pages, args.params_note)
 
     if args.output:
         target = Path(args.output)

@@ -51,6 +51,8 @@ class CollectSettings:
     token: str | None = None
     user_agent: str = config.DEFAULT_USER_AGENT
     timeout: float = 30.0
+    with_details: bool = False
+    details_delay: float = config.DETAILS_DELAY_SECONDS
     extra: dict[str, Any] = field(default_factory=dict)
 
     def params(self, page: int) -> dict[str, Any]:
@@ -172,7 +174,73 @@ def collect(settings: CollectSettings) -> list[dict[str, Any]]:
                 break
             if page + 1 < settings.max_pages:
                 time.sleep(settings.delay)
+
+        if settings.with_details:
+            vacancies = enrich_with_details(session, settings, vacancies)
     return vacancies
+
+
+def fetch_detail(
+    session: requests.Session,
+    settings: CollectSettings,
+    vacancy_id: str,
+) -> dict[str, Any]:
+    """Подробная карточка вакансии.
+
+    В поисковом ответе описание обрезано, а ключевых навыков нет вовсе.
+    Карточка отдаёт и полный текст, и список навыков hh.ru — по нему
+    технологии определяются точнее, чем по обрезанному фрагменту.
+    """
+    url = f"{config.API_URL}/{vacancy_id}"
+    last_error: Exception | None = None
+    for attempt in range(MAX_ATTEMPTS):
+        try:
+            response = session.get(url, headers=settings.headers(), timeout=settings.timeout)
+        except requests.RequestException as error:
+            last_error = error
+        else:
+            if response.status_code == 200:
+                return response.json()
+            if response.status_code == 429:
+                wait = float(response.headers.get("Retry-After", BACKOFF_SECONDS * (2**attempt)))
+                time.sleep(wait)
+                last_error = CollectError("hh.ru попросил подождать (429)")
+                continue
+            last_error = CollectError(f"hh.ru ответил {response.status_code} на карточку вакансии")
+        time.sleep(BACKOFF_SECONDS * (2**attempt))
+    raise CollectError(f"не удалось получить карточку вакансии {vacancy_id}: {last_error}")
+
+
+def enrich_with_details(
+    session: requests.Session,
+    settings: CollectSettings,
+    vacancies: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Дополняет вакансии подробными карточками.
+
+    Значение из карточки важнее поискового: там описание целиком, а не
+    обрезанный фрагмент. Пустое значение из карточки не затирает то, что
+    уже есть: зарплата в карточке бывает пустой, а в поиске — заполненной.
+    """
+    enriched: list[dict[str, Any]] = []
+    for index, vacancy in enumerate(vacancies, start=1):
+        vacancy_id = str(vacancy.get("id") or "")
+        detail: dict[str, Any] = {}
+        if vacancy_id:
+            try:
+                detail = fetch_detail(session, settings, vacancy_id)
+            except CollectError:
+                # Одна недоступная карточка не должна ронять весь сбор: вакансия
+                # остаётся такой, какой пришла из поиска.
+                detail = {}
+        merged = dict(vacancy)
+        for key, value in detail.items():
+            if value not in (None, "", [], {}):
+                merged[key] = value
+        enriched.append(merged)
+        if index < len(vacancies):
+            time.sleep(settings.details_delay)
+    return enriched
 
 
 def save(vacancies: list[dict[str, Any]], path: str | Path) -> Path:
@@ -230,6 +298,11 @@ def main(argv: list[str] | None = None) -> int:
         default="data/raw/vacancies.json",
         help="Куда сложить сырой JSON.",
     )
+    parser.add_argument(
+        "--details",
+        action="store_true",
+        help="Добрать подробные карточки: полное описание и ключевые навыки.",
+    )
     args = parser.parse_args(argv)
 
     settings = settings_from_env(
@@ -240,6 +313,7 @@ def main(argv: list[str] | None = None) -> int:
         delay=args.delay,
         period_days=args.period,
         only_with_salary=args.only_with_salary,
+        with_details=args.details,
     )
     vacancies = collect(settings)
     target = save(vacancies, args.out)

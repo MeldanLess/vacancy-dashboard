@@ -83,12 +83,17 @@ NBSP = "\u00a0"
 def normalize_text(text: str | None) -> str:
     """Приводит текст к сравнимому виду.
 
-    Неразрывные пробелы и переносы строк из HTML-описаний hh.ru мешают
-    поиску, поэтому они заменяются обычными.
+    Три вещи мешают поиску, и все три приходят прямо из ответа hh.ru:
+
+    * неразрывные пробелы и переносы строк из HTML-описаний;
+    * теги `<highlighttext>` — hh.ru оборачивает в них совпадения поиска;
+    * оставшийся HTML — вырезаем его целиком, чтобы в тексте не осталось
+      служебных символов, которые склеивают слова между собой.
     """
     if not text:
         return ""
-    return re.sub(r"\s+", " ", text.replace(NBSP, " ")).strip()
+    without_tags = re.sub(r"<[^>]*>", " ", text)
+    return re.sub(r"\s+", " ", without_tags.replace(NBSP, " ")).strip()
 
 
 def extract_technologies(text: str | None) -> list[str]:
@@ -145,22 +150,41 @@ def normalize_city(area_name: str | None) -> str:
     return config.REGION
 
 
-def normalize_work_format(work_format: list[str] | None) -> str:
+def normalize_work_format(work_format: list[str] | list[dict] | None) -> str:
     """Формат работы по полю `work_format`.
 
     hh.ru может указать несколько форматов сразу («офис или удалённо»).
     Тогда побеждает удалённый — он меняет всё остальное: в удалённой
     вакансии зарплату обычно не режут, а в офисной платят за место.
+
+    Формат приходит двумя способами: старым — строкой с идентификатором
+    (`"REMOTE"`), и нынешним — списком словарей (`{"id": "REMOTE", …}`).
+    Разбираются оба.
     """
     if not work_format:
         return "не указан"
-    if "REMOTE" in work_format:
+    identifiers = {item.get("id") if isinstance(item, dict) else str(item) for item in work_format}
+    if "REMOTE" in identifiers:
         return config.WORK_FORMATS["REMOTE"]
-    if "HYBRID" in work_format:
+    if "HYBRID" in identifiers:
         return config.WORK_FORMATS["HYBRID"]
-    if "OFFICE" in work_format:
+    if "OFFICE" in identifiers:
         return config.WORK_FORMATS["OFFICE"]
     return "не указан"
+
+
+def extract_experience(experience: dict | None) -> str:
+    """Требуемый опыт по полю `experience` — так его классифицирует hh.ru.
+
+    Возвращает название группы («От 1 года до 3 лет») или «не указан».
+    """
+    if not experience:
+        return config.EXPERIENCE_UNKNOWN
+    identifier = str(experience.get("id") or "")
+    if identifier in config.EXPERIENCE_BY_ID:
+        return config.EXPERIENCE_BY_ID[identifier]
+    name = str(experience.get("name") or "").strip()
+    return name or config.EXPERIENCE_UNKNOWN
 
 
 def technology_category(canonical: str) -> str:

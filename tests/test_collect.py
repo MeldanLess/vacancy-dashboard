@@ -10,6 +10,7 @@ import json
 from typing import Any
 
 import pytest
+import requests
 
 from vacancy_dashboard import collect, config
 
@@ -252,3 +253,80 @@ class TestMain:
         assert captured["text"] == "golang"
         assert captured["max_pages"] == 3
         assert captured["only_with_salary"] is True
+
+
+class TestDetails:
+    """Подробные карточки вакансий."""
+
+    def test_карточка_дополняет_поисковый_ответ(self, monkeypatch, _без_пауз) -> None:
+        session = FakeSession(
+            [
+                FakeResponse(200, {"items": [{"id": "1", "name": "Тест"}], "pages": 1}),
+                FakeResponse(
+                    200,
+                    {
+                        "id": "1",
+                        "description": "Полное описание вакансии",
+                        "key_skills": [{"name": "Python"}],
+                    },
+                ),
+            ]
+        )
+        monkeypatch.setattr(requests, "Session", lambda: session)
+
+        vacancies = collect.collect(
+            collect.CollectSettings(max_pages=1, with_details=True, details_delay=0.0)
+        )
+
+        assert vacancies[0]["description"] == "Полное описание вакансии"
+        assert vacancies[0]["key_skills"] == [{"name": "Python"}]
+        # Поисковое поле не затирается пустым значением из карточки.
+        assert vacancies[0]["name"] == "Тест"
+
+    def test_пустое_значение_из_карточки_не_затирает_поисковое(
+        self, monkeypatch, _без_пауз
+    ) -> None:
+        session = FakeSession(
+            [
+                FakeResponse(
+                    200,
+                    {"items": [{"id": "1", "salary_range": {"from": 100}}], "pages": 1},
+                ),
+                FakeResponse(200, {"id": "1", "salary": None, "description": "Текст"}),
+            ]
+        )
+        monkeypatch.setattr(requests, "Session", lambda: session)
+
+        vacancies = collect.collect(
+            collect.CollectSettings(max_pages=1, with_details=True, details_delay=0.0)
+        )
+
+        assert vacancies[0]["salary_range"] == {"from": 100}
+        assert vacancies[0]["description"] == "Текст"
+
+    def test_недоступная_карточка_не_роняет_сбор(self, monkeypatch, _без_пауз) -> None:
+        session = FakeSession(
+            [
+                FakeResponse(200, {"items": [{"id": "1", "name": "Тест"}], "pages": 1}),
+                FakeResponse(500, {}),
+            ]
+        )
+        monkeypatch.setattr(requests, "Session", lambda: session)
+        monkeypatch.setattr(collect, "MAX_ATTEMPTS", 1)
+
+        vacancies = collect.collect(
+            collect.CollectSettings(max_pages=1, with_details=True, details_delay=0.0)
+        )
+
+        assert vacancies[0]["name"] == "Тест"
+        assert "description" not in vacancies[0]
+
+
+class TestDeepPages:
+    """hh.ru не отдаёт глубже двадцати страниц."""
+
+    def test_глубина_ограничена_api(self) -> None:
+        # API сообщает о тысячах вакансий, но глубже двадцати страниц не
+        # пускает: на двадцать первой приходит 400. Поэтому одна выборка —
+        # это не больше двух тысяч вакансий.
+        assert config.MAX_PAGES_BY_API == 20

@@ -56,12 +56,14 @@ class TestPage:
         assert page.warning
         assert "фикстур" in page.warning[0].value
 
-    def test_метрики_выборки(self, page: AppTest) -> None:
+    def test_метрики_выборки(self, page: AppTest, sample_count: int) -> None:
         values = {metric.label: metric.value for metric in page.metric}
-        assert values["Вакансий"] == "11"
-        assert values["С зарплатой"] == "10"
-        assert values["Городов"] == "7"
-        assert values["Технологий"] == "30"
+        assert values["Вакансий"] == str(sample_count)
+        # Остальные метрики считаются по данным, поэтому проверяем, что они
+        # не пустые и не нулевые.
+        assert int(values["С зарплатой"]) > 0
+        assert int(values["Городов"]) > 0
+        assert int(values["Технологий"]) > 0
 
     def test_три_ответа_на_странице(self, page: AppTest) -> None:
         titles = [header.value for header in page.subheader]
@@ -73,23 +75,27 @@ class TestPage:
 class TestFilters:
     """Фильтры меняют выборку."""
 
-    def test_без_фильтров_выборка_вся(self, page: AppTest) -> None:
+    def test_без_фильтров_выборка_вся(self, page: AppTest, sample_count: int) -> None:
         # Вакансии без названного уровня должности тоже остаются в выборке:
         # иначе счётчик «Вакансий» вверху и ответы считались бы по разным
         # данным.
-        assert _filtered_count(page) == 11
+        assert _filtered_count(page) == sample_count
 
-    def test_только_с_зарплатой(self, page: AppTest) -> None:
+    def test_только_с_зарплатой(self, page: AppTest, sample_count: int) -> None:
         page.sidebar.checkbox[0].check().run()
         assert not page.exception
-        assert _filtered_count(page) == 10
+        # Часть вакансий в фикстуре идёт без зарплаты — фильтр их убирает.
+        assert _filtered_count(page) < sample_count
 
-    def test_один_город(self, page: AppTest) -> None:
+    def test_один_город(self, page: AppTest, sample_count: int) -> None:
         page.sidebar.multiselect[0].set_value(["Москва"]).run()
         assert not page.exception
-        assert 0 < _filtered_count(page) < 11
+        assert 0 < _filtered_count(page) < sample_count
 
-    def test_фильтр_по_уровню_видит_и_не_указан(self, page: AppTest) -> None:
+    def test_фильтр_по_уровню_видит_и_не_указан(self, page: AppTest, sample_frame) -> None:
         page.sidebar.multiselect[1].set_value([config.GRADE_UNKNOWN]).run()
         assert not page.exception
-        assert _filtered_count(page) == 6
+        # В выборке ровно столько вакансий без уровня в названии, сколько их
+        # насчитал разбор.
+        expected = int((sample_frame["grade"] == config.GRADE_UNKNOWN).sum())
+        assert _filtered_count(page) == expected

@@ -32,9 +32,9 @@ class TestDashboard:
     def test_импортируется(self, dashboard) -> None:
         assert callable(dashboard.main)
 
-    def test_читает_выгрузку(self, dashboard) -> None:
+    def test_читает_выгрузку(self, dashboard, sample_count: int) -> None:
         frame = dashboard.load_frame(FIXTURE)
-        assert len(frame) == 11
+        assert len(frame) == sample_count
         assert not frame["archived"].any()
 
     def test_путь_к_данным_по_умолчанию(self, dashboard) -> None:

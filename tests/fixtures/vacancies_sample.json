@@ -1,262 +1,713 @@
 [
  {
-  "id": "101",
-  "name": "Senior Python разработчик",
-  "employer": {"id": "1", "name": "Технологии А", "logo_url": null},
-  "area": {"id": "1", "name": "Москва"},
-  "salary": {"from": 250000, "to": 350000, "currency": "RUR", "is_gross": true},
-  "published_at": "2026-10-05T10:00:00+0300",
-  "created_at": "2026-10-05T10:00:00+0300",
-  "archived": false,
-  "alternate_url": "https://hh.ru/vacancy/101",
-  "snippet": {
-   "requirement": "Опыт разработки на Python, знание FastAPI и PostgreSQL",
-   "responsibility": "Писать сервисы, собирать их в Docker, работать с Kafka"
+  "id": "139888041",
+  "name": "Тестировщик / Manual QA Engineer (IGaming)",
+  "employer": {
+   "id": "12256765",
+   "name": "KOLDEXI LTD"
   },
-  "schedule": {"id": "fullDay", "name": "Полный день"},
-  "employment": {"id": "full", "name": "Полная занятость"},
-  "professional_roles": [{"id": "96", "name": "Программист"}],
-  "key_skills": [{"id": "413", "name": "Python"}],
-  "work_format": ["OFFICE"]
+  "area": {
+   "id": "1",
+   "name": "Москва"
+  },
+  "salary_range": {
+   "from": 70000,
+   "to": 120000,
+   "currency": "RUR",
+   "gross": false,
+   "mode": {
+    "id": "MONTH",
+    "name": "За месяц"
+   },
+   "frequency": {
+    "id": "TWICE_PER_MONTH",
+    "name": "Два раза в месяц"
+   }
+  },
+  "published_at": "2026-11-26T15:20:35+0300",
+  "archived": false,
+  "work_format": [
+   {
+    "id": "REMOTE",
+    "name": "Удалённо"
+   }
+  ],
+  "work_schedule_by_days": [
+   {
+    "id": "FIVE_ON_TWO_OFF",
+    "name": "5/2"
+   }
+  ],
+  "employment_form": {
+   "id": "FULL",
+   "name": "Полная"
+  },
+  "experience": {
+   "id": "between1And3",
+   "name": "От 1 года до 3 лет"
+  },
+  "professional_roles": [
+   {
+    "id": "124",
+    "name": "Тестировщик"
+   }
+  ],
+  "snippet": {
+   "requirement": "Опыт работы тестировщиком от 1 года. Умение составлять тест-кейсы, чек-листы, багрепорты. Понимание методологий тестирования и принципов работы web...",
+   "responsibility": "Проверка API (Postman, Swagger). Взаимодействие с командой <highlighttext>разработчиков</highlighttext> и аналитиков. Оформление багрепортов и контроль их исправления. Ведение тестовой документации (тест..."
+  },
+  "alternate_url": "https://hh.ru/vacancy/139888041?tech_source=api"
  },
  {
-  "id": "102",
-  "name": "Junior Python разработчик",
-  "employer": {"id": "2", "name": "ИТ-компания Б", "logo_url": null},
-  "area": {"id": "88", "name": "Казань"},
-  "salary": {"from": 80000, "to": 120000, "currency": "RUR", "is_gross": false},
-  "published_at": "2026-10-12T09:00:00+0300",
-  "created_at": "2026-10-12T09:00:00+0300",
-  "archived": false,
-  "alternate_url": "https://hh.ru/vacancy/102",
-  "snippet": {
-   "requirement": "Python, FastAPI, PostgreSQL, Git",
-   "responsibility": "Docker, Linux, деплой на тестовый стенд"
+  "id": "138888251",
+  "name": "SEO-специалист Middle",
+  "employer": {
+   "id": "2222794",
+   "name": "Belberry"
   },
-  "schedule": {"id": "flexible", "name": "Гибкий график"},
-  "employment": {"id": "full", "name": "Полная занятость"},
-  "professional_roles": [{"id": "96", "name": "Программист"}],
-  "key_skills": [],
-  "work_format": ["REMOTE"]
+  "area": {
+   "id": "1",
+   "name": "Москва"
+  },
+  "salary_range": {
+   "from": 80000,
+   "to": 100000,
+   "currency": "RUR",
+   "gross": false,
+   "mode": {
+    "id": "MONTH",
+    "name": "За месяц"
+   },
+   "frequency": {
+    "id": "MONTHLY",
+    "name": "Раз в месяц"
+   }
+  },
+  "published_at": "2026-11-26T15:19:28+0300",
+  "archived": false,
+  "work_format": [
+   {
+    "id": "REMOTE",
+    "name": "Удалённо"
+   }
+  ],
+  "work_schedule_by_days": [
+   {
+    "id": "FIVE_ON_TWO_OFF",
+    "name": "5/2"
+   }
+  ],
+  "employment_form": {
+   "id": "FULL",
+   "name": "Полная"
+  },
+  "experience": {
+   "id": "between1And3",
+   "name": "От 1 года до 3 лет"
+  },
+  "professional_roles": [
+   {
+    "id": "68",
+    "name": "Менеджер по маркетингу, интернет-маркетолог"
+   }
+  ],
+  "snippet": {
+   "requirement": "Обладаешь уверенными знаниями технической и внутренней SEO-оптимизации. Обладаешь знаниями GEO-оптимизации. Способен оперативно адаптировать стратегии продвижения в ответ на...",
+   "responsibility": "Не ждёшь <highlighttext>разработчика</highlighttext> там, где можешь сделать сам, и проверяешь результат до выкладки. Использует нейросети не только для текстов, но..."
+  },
+  "alternate_url": "https://hh.ru/vacancy/138888251?tech_source=api"
  },
  {
-  "id": "103",
-  "name": "Middle Backend разработчик (Python)",
-  "employer": {"id": "3", "name": "Софт В", "logo_url": null},
-  "area": {"id": "2", "name": "Санкт-Петербург"},
-  "salary": {"from": 150000, "to": 200000, "currency": "RUR", "is_gross": true},
-  "published_at": "2026-11-02T12:00:00+0300",
-  "created_at": "2026-11-02T12:00:00+0300",
-  "archived": false,
-  "alternate_url": "https://hh.ru/vacancy/103",
-  "snippet": {
-   "requirement": "Python, Django, PostgreSQL, Redis",
-   "responsibility": "Docker, Kubernetes, code review"
+  "id": "139887927",
+  "name": "Менеджер по рекламным интеграциям (Adult)",
+  "employer": {
+   "id": "12256765",
+   "name": "KOLDEXI LTD"
   },
-  "schedule": {"id": "fullDay", "name": "Полный день"},
-  "employment": {"id": "full", "name": "Полная занятость"},
-  "professional_roles": [{"id": "96", "name": "Программист"}],
-  "key_skills": [{"id": "413", "name": "Python"}],
-  "work_format": ["HYBRID"]
+  "area": {
+   "id": "1",
+   "name": "Москва"
+  },
+  "salary_range": {
+   "from": 80000,
+   "to": 120000,
+   "currency": "RUR",
+   "gross": true,
+   "mode": {
+    "id": "MONTH",
+    "name": "За месяц"
+   },
+   "frequency": null
+  },
+  "published_at": "2026-11-26T15:19:00+0300",
+  "archived": false,
+  "work_format": [
+   {
+    "id": "REMOTE",
+    "name": "Удалённо"
+   }
+  ],
+  "work_schedule_by_days": [
+   {
+    "id": "FIVE_ON_TWO_OFF",
+    "name": "5/2"
+   }
+  ],
+  "employment_form": {
+   "id": "FULL",
+   "name": "Полная"
+  },
+  "experience": {
+   "id": "between1And3",
+   "name": "От 1 года до 3 лет"
+  },
+  "professional_roles": [
+   {
+    "id": "68",
+    "name": "Менеджер по маркетингу, интернет-маркетолог"
+   }
+  ],
+  "snippet": {
+   "requirement": "Опыт в affiliate marketing или digital-рекламе от 1 года. Навыки самостоятельного поиска партнёров и ведения переговоров. Умение работать с...",
+   "responsibility": "Искать и привлекать новых рекламных партнёров через готовые базы и собственные источники (онлайн-модели). Находить контакты владельцев Telegram-и YouTube..."
+  },
+  "alternate_url": "https://hh.ru/vacancy/139887927?tech_source=api"
  },
  {
-  "id": "104",
-  "name": "Go разработчик",
-  "employer": {"id": "4", "name": "Инфраструктура Г", "logo_url": null},
-  "area": {"id": "1", "name": "Москва"},
-  "salary": {"from": 220000, "to": 300000, "currency": "RUR", "is_gross": true},
-  "published_at": "2026-11-03T12:00:00+0300",
-  "created_at": "2026-11-03T12:00:00+0300",
-  "archived": false,
-  "alternate_url": "https://hh.ru/vacancy/104",
-  "snippet": {
-   "requirement": "Go, PostgreSQL, Kubernetes, gRPC",
-   "responsibility": "Писать сервисы на Go, деплоить в Kubernetes"
+  "id": "139887542",
+  "name": "Офис-менеджер / ассистент генерального директора",
+  "employer": {
+   "id": "4061541",
+   "name": "Гришаева Людмила Андреевна"
   },
-  "schedule": {"id": "fullDay", "name": "Полный день"},
-  "employment": {"id": "full", "name": "Полная занятость"},
-  "professional_roles": [{"id": "96", "name": "Программист"}],
-  "key_skills": [],
-  "work_format": ["OFFICE"]
+  "area": {
+   "id": "1",
+   "name": "Москва"
+  },
+  "salary_range": {
+   "from": 120000,
+   "to": 140000,
+   "currency": "RUR",
+   "gross": true,
+   "mode": {
+    "id": "MONTH",
+    "name": "За месяц"
+   },
+   "frequency": {
+    "id": "TWICE_PER_MONTH",
+    "name": "Два раза в месяц"
+   }
+  },
+  "published_at": "2026-11-26T15:10:48+0300",
+  "archived": false,
+  "work_format": [
+   {
+    "id": "ON_SITE",
+    "name": "На месте работодателя"
+   }
+  ],
+  "work_schedule_by_days": [
+   {
+    "id": "FIVE_ON_TWO_OFF",
+    "name": "5/2"
+   }
+  ],
+  "employment_form": {
+   "id": "FULL",
+   "name": "Полная"
+  },
+  "experience": {
+   "id": "noExperience",
+   "name": "Нет опыта"
+  },
+  "professional_roles": [
+   {
+    "id": "88",
+    "name": "Офис-менеджер"
+   }
+  ],
+  "snippet": {
+   "requirement": "Имеет опыт работы в административной, офисной или ассистентской роли и понимает, как организовать работу офиса и взаимодействие с подрядчиками. ",
+   "responsibility": "Также поддерживать работу корпоративного сайта, взаимодействовать с дизайнерами и <highlighttext>разработчиками</highlighttext>, помогать с презентационными и маркетинговыми материалами, контролировать сроки и бюджет..."
+  },
+  "alternate_url": "https://hh.ru/vacancy/139887542?tech_source=api"
  },
  {
-  "id": "105",
-  "name": "Data Analyst",
-  "employer": {"id": "5", "name": "Аналитика Д", "logo_url": null},
-  "area": {"id": "4", "name": "Новосибирск"},
-  "salary": null,
-  "published_at": "2026-11-04T12:00:00+0300",
-  "created_at": "2026-11-04T12:00:00+0300",
-  "archived": false,
-  "alternate_url": "https://hh.ru/vacancy/105",
-  "snippet": {
-   "requirement": "SQL, Python, pandas, Power BI",
-   "responsibility": "Строить отчётность и витрины данных"
+  "id": "139887540",
+  "name": "Ведущий разработчик 1С",
+  "employer": {
+   "id": "188621",
+   "name": "ОМЕГА"
   },
-  "schedule": {"id": "fullDay", "name": "Полный день"},
-  "employment": {"id": "full", "name": "Полная занятость"},
-  "professional_roles": [{"id": "110", "name": "Аналитик"}],
-  "key_skills": [{"id": "413", "name": "Python"}],
-  "work_format": ["REMOTE"]
+  "area": {
+   "id": "1",
+   "name": "Москва"
+  },
+  "salary_range": {
+   "from": 230000,
+   "to": 250000,
+   "currency": "RUR",
+   "gross": false,
+   "mode": {
+    "id": "MONTH",
+    "name": "За месяц"
+   },
+   "frequency": {
+    "id": "TWICE_PER_MONTH",
+    "name": "Два раза в месяц"
+   }
+  },
+  "published_at": "2026-11-26T15:10:39+0300",
+  "archived": false,
+  "work_format": [
+   {
+    "id": "ON_SITE",
+    "name": "На месте работодателя"
+   },
+   {
+    "id": "HYBRID",
+    "name": "Гибрид"
+   }
+  ],
+  "work_schedule_by_days": [
+   {
+    "id": "FIVE_ON_TWO_OFF",
+    "name": "5/2"
+   }
+  ],
+  "employment_form": {
+   "id": "FULL",
+   "name": "Полная"
+  },
+  "experience": {
+   "id": "between1And3",
+   "name": "От 1 года до 3 лет"
+  },
+  "professional_roles": [
+   {
+    "id": "96",
+    "name": "Программист, разработчик"
+   }
+  ],
+  "snippet": {
+   "requirement": "Опыт работы ведущим <highlighttext>программистом</highlighttext> 1С от 3-х лет. Отличное знание платформы 1С 8.3, знание программной архитектуры...",
+   "responsibility": "Доработка конфигураций 1С: Документооборот 2.1 (3.0), ТЛЭ КОРП (УАТ), ЗУП, Бухгалтерия. Реализация бизнес-процессов компании в конфигурациях..."
+  },
+  "alternate_url": "https://hh.ru/vacancy/139887540?tech_source=api"
  },
  {
-  "id": "106",
-  "name": "Java разработчик",
-  "employer": {"id": "6", "name": "Банк Е", "logo_url": null},
-  "area": {"id": "4", "name": "Новосибирск"},
-  "salary": {"from": 180000, "to": 250000, "currency": "RUR", "is_gross": true},
-  "published_at": "2026-11-05T12:00:00+0300",
-  "created_at": "2026-11-05T12:00:00+0300",
-  "archived": false,
-  "alternate_url": "https://hh.ru/vacancy/106",
-  "snippet": {
-   "requirement": "Java, Spring, PostgreSQL, Kafka",
-   "responsibility": "Docker, CI/CD, GitLab CI"
+  "id": "139887506",
+  "name": "Специалист диспетчерской поддержки",
+  "employer": {
+   "id": "4249678",
+   "name": "SKAI"
   },
-  "schedule": {"id": "fullDay", "name": "Полный день"},
-  "employment": {"id": "full", "name": "Полная занятость"},
-  "professional_roles": [{"id": "96", "name": "Программист"}],
-  "key_skills": [],
-  "work_format": []
+  "area": {
+   "id": "2",
+   "name": "Санкт-Петербург"
+  },
+  "salary_range": {
+   "from": 55000,
+   "to": 65000,
+   "currency": "RUR",
+   "gross": false,
+   "mode": {
+    "id": "MONTH",
+    "name": "За месяц"
+   },
+   "frequency": {
+    "id": "TWICE_PER_MONTH",
+    "name": "Два раза в месяц"
+   }
+  },
+  "published_at": "2026-11-26T15:10:04+0300",
+  "archived": false,
+  "work_format": [
+   {
+    "id": "REMOTE",
+    "name": "Удалённо"
+   }
+  ],
+  "work_schedule_by_days": [
+   {
+    "id": "TWO_ON_TWO_OFF",
+    "name": "2/2"
+   }
+  ],
+  "employment_form": {
+   "id": "FULL",
+   "name": "Полная"
+  },
+  "experience": {
+   "id": "between1And3",
+   "name": "От 1 года до 3 лет"
+  },
+  "professional_roles": [
+   {
+    "id": "39",
+    "name": "Диспетчер"
+   }
+  ],
+  "snippet": {
+   "requirement": "Знание OС Windows и MS Office Excel на уровне уверенного пользователя (знание основных функций, свободная работа с документами). ",
+   "responsibility": "Реагирование на опасные дорожные инциденты и нежелательные события: засыпание водителя, срабатывание датчика ДТП, превышение скорости, движение без остановки в течение..."
+  },
+  "alternate_url": "https://hh.ru/vacancy/139887506?tech_source=api"
  },
  {
-  "id": "107",
-  "name": "1С разработчик",
-  "employer": {"id": "7", "name": "Торговля Ж", "logo_url": null},
-  "area": {"id": "3", "name": "Екатеринбург"},
-  "salary": {"from": 100000, "to": 150000, "currency": "RUR", "is_gross": true},
-  "published_at": "2026-10-20T12:00:00+0300",
-  "created_at": "2026-10-20T12:00:00+0300",
-  "archived": false,
-  "alternate_url": "https://hh.ru/vacancy/107",
-  "snippet": {
-   "requirement": "1С, SQL, PostgreSQL",
-   "responsibility": "Доработка конфигураций 1С"
+  "id": "139887495",
+  "name": "Программист/аналитик/архитектор 1с",
+  "employer": {
+   "id": "1208927",
+   "name": "Премиум-Транспорт"
   },
-  "schedule": {"id": "fullDay", "name": "Полный день"},
-  "employment": {"id": "full", "name": "Полная занятость"},
-  "professional_roles": [{"id": "96", "name": "Программист"}],
-  "key_skills": [],
-  "work_format": ["OFFICE"]
+  "area": {
+   "id": "2",
+   "name": "Санкт-Петербург"
+  },
+  "salary_range": {
+   "from": 200000,
+   "to": null,
+   "currency": "RUR",
+   "gross": true,
+   "mode": {
+    "id": "MONTH",
+    "name": "За месяц"
+   },
+   "frequency": {
+    "id": "TWICE_PER_MONTH",
+    "name": "Два раза в месяц"
+   }
+  },
+  "published_at": "2026-11-26T15:09:58+0300",
+  "archived": false,
+  "work_format": [
+   {
+    "id": "ON_SITE",
+    "name": "На месте работодателя"
+   },
+   {
+    "id": "REMOTE",
+    "name": "Удалённо"
+   },
+   {
+    "id": "HYBRID",
+    "name": "Гибрид"
+   }
+  ],
+  "work_schedule_by_days": [
+   {
+    "id": "FIVE_ON_TWO_OFF",
+    "name": "5/2"
+   }
+  ],
+  "employment_form": {
+   "id": "FULL",
+   "name": "Полная"
+  },
+  "experience": {
+   "id": "moreThan6",
+   "name": "Более 6 лет"
+  },
+  "professional_roles": [
+   {
+    "id": "96",
+    "name": "Программист, разработчик"
+   }
+  ],
+  "snippet": {
+   "requirement": "Уверенный опыт разработки на платформе 1С:Предприятие 8.3 от 5 лет (УФ, СКД, расширения конфигурации, запросы). ",
+   "responsibility": "Дорабатывать конфигурацию «1С:Управление автотранспортом» (УАТ) под бизнес-процессы компании. Выступать в роли внутреннего аналитика: общаться напрямую с логистами..."
+  },
+  "alternate_url": "https://hh.ru/vacancy/139887495?tech_source=api"
  },
  {
-  "id": "108",
-  "name": "Python разработчик (стажёр)",
-  "employer": {"id": "8", "name": "Стартап З", "logo_url": null},
-  "area": {"id": "88", "name": "Кострома"},
-  "salary": {"from": 40000, "to": 60000, "currency": "RUR", "is_gross": false},
-  "published_at": "2026-11-06T12:00:00+0300",
-  "created_at": "2026-11-06T12:00:00+0300",
-  "archived": false,
-  "alternate_url": "https://hh.ru/vacancy/108",
-  "snippet": {
-   "requirement": "Python, основы SQL, Git",
-   "responsibility": "Писать тесты и помогать с ревью"
+  "id": "139887487",
+  "name": "Бизнес-аналитик",
+  "employer": {
+   "id": "4233074",
+   "name": "РЫБНЫЙ ПОРТ"
   },
-  "schedule": {"id": "flexible", "name": "Гибкий график"},
-  "employment": {"id": "part", "name": "Частичная занятость"},
-  "professional_roles": [{"id": "96", "name": "Программист"}],
-  "key_skills": [],
-  "work_format": ["OFFICE"]
+  "area": {
+   "id": "1",
+   "name": "Москва"
+  },
+  "salary_range": {
+   "from": null,
+   "to": 190000,
+   "currency": "RUR",
+   "gross": false,
+   "mode": {
+    "id": "MONTH",
+    "name": "За месяц"
+   },
+   "frequency": {
+    "id": "TWICE_PER_MONTH",
+    "name": "Два раза в месяц"
+   }
+  },
+  "published_at": "2026-11-26T15:09:48+0300",
+  "archived": false,
+  "work_format": [
+   {
+    "id": "ON_SITE",
+    "name": "На месте работодателя"
+   }
+  ],
+  "work_schedule_by_days": [
+   {
+    "id": "FIVE_ON_TWO_OFF",
+    "name": "5/2"
+   }
+  ],
+  "employment_form": {
+   "id": "FULL",
+   "name": "Полная"
+  },
+  "experience": {
+   "id": "between3And6",
+   "name": "От 3 до 6 лет"
+  },
+  "professional_roles": [
+   {
+    "id": "150",
+    "name": "Бизнес-аналитик"
+   }
+  ],
+  "snippet": {
+   "requirement": "Высшее образование. Опыт работы бизнес-аналитиком, процессным аналитиком или специалистом по организационному развитию от 3 лет. Практический опыт проведения аудита...",
+   "responsibility": "Участие в проектах автоматизации бизнес-процессов, взаимодействие с внутренними заказчиками, <highlighttext>разработчиками</highlighttext> и внешними подрядчиками. Сопровождение внедрения изменений, методологическая поддержка сотрудников..."
+  },
+  "alternate_url": "https://hh.ru/vacancy/139887487?tech_source=api"
  },
  {
-  "id": "109",
-  "name": "Senior Python разработчик",
-  "employer": {"id": "9", "name": "Финтех И", "logo_url": null},
-  "area": {"id": "1", "name": "Московская область"},
-  "salary": {"from": 200000, "to": null, "currency": "RUR", "is_gross": true},
-  "published_at": "2026-11-07T12:00:00+0300",
-  "created_at": "2026-11-07T12:00:00+0300",
-  "archived": false,
-  "alternate_url": "https://hh.ru/vacancy/109",
-  "snippet": {
-   "requirement": "Python, FastAPI, PostgreSQL, Docker, Kubernetes",
-   "responsibility": "Архитектура сервисов, PostgreSQL, нагрузочное тестирование"
+  "id": "139887425",
+  "name": "Сварщик-сборщик",
+  "employer": {
+   "id": "4114255",
+   "name": "СпецмашСоник"
   },
-  "schedule": {"id": "fullDay", "name": "Полный день"},
-  "employment": {"id": "full", "name": "Полная занятость"},
-  "professional_roles": [{"id": "96", "name": "Программист"}],
-  "key_skills": [{"id": "413", "name": "Python"}],
-  "work_format": ["REMOTE"]
+  "area": {
+   "id": "26",
+   "name": "Воронеж"
+  },
+  "salary_range": {
+   "from": 160000,
+   "to": null,
+   "currency": "RUR",
+   "gross": true,
+   "mode": {
+    "id": "MONTH",
+    "name": "За месяц"
+   },
+   "frequency": null
+  },
+  "published_at": "2026-11-26T15:08:47+0300",
+  "archived": false,
+  "work_format": [
+   {
+    "id": "ON_SITE",
+    "name": "На месте работодателя"
+   }
+  ],
+  "work_schedule_by_days": [
+   {
+    "id": "FIVE_ON_TWO_OFF",
+    "name": "5/2"
+   }
+  ],
+  "employment_form": {
+   "id": "FULL",
+   "name": "Полная"
+  },
+  "experience": {
+   "id": "between3And6",
+   "name": "От 3 до 6 лет"
+  },
+  "professional_roles": [
+   {
+    "id": "109",
+    "name": "Сварщик"
+   }
+  ],
+  "snippet": {
+   "requirement": "Опыт работы от 3-х лет. Наличие квалификационного удостоверения. Знание технологических свойств свариваемых металлов и влияние термической обработки на свойства...",
+   "responsibility": "Выполнение сварочных работ различных узлов и конструкций из нержавеющей стали (сварка аргоном) в соответствии с требованиями конструкторской и технологической документации."
+  },
+  "alternate_url": "https://hh.ru/vacancy/139887425?tech_source=api"
  },
  {
-  "id": "110",
-  "name": "Frontend разработчик",
-  "employer": {"id": "10", "name": "Веб К", "logo_url": null},
-  "area": {"id": "1", "name": "Москва"},
-  "salary": {"from": 180000, "to": 250000, "currency": "RUR", "is_gross": true},
-  "published_at": "2026-11-08T12:00:00+0300",
-  "created_at": "2026-11-08T12:00:00+0300",
-  "archived": false,
-  "alternate_url": "https://hh.ru/vacancy/110",
-  "snippet": {
-   "requirement": "JavaScript, TypeScript, React, Redux",
-   "responsibility": "Вёрстка, CSS, Webpack"
+  "id": "139010828",
+  "name": "2D Artist / Illustrator Middle/Middle+",
+  "employer": {
+   "id": "12214982",
+   "name": "ЦКР Система"
   },
-  "schedule": {"id": "fullDay", "name": "Полный день"},
-  "employment": {"id": "full", "name": "Полная занятость"},
-  "professional_roles": [{"id": "96", "name": "Программист"}],
-  "key_skills": [],
-  "work_format": ["HYBRID"]
+  "area": {
+   "id": "99",
+   "name": "Уфа"
+  },
+  "salary_range": {
+   "from": 1500,
+   "to": 2000,
+   "currency": "USD",
+   "gross": false,
+   "mode": {
+    "id": "MONTH",
+    "name": "За месяц"
+   },
+   "frequency": {
+    "id": "TWICE_PER_MONTH",
+    "name": "Два раза в месяц"
+   }
+  },
+  "published_at": "2026-11-26T14:38:35+0300",
+  "archived": false,
+  "work_format": [
+   {
+    "id": "REMOTE",
+    "name": "Удалённо"
+   }
+  ],
+  "work_schedule_by_days": [
+   {
+    "id": "FIVE_ON_TWO_OFF",
+    "name": "5/2"
+   }
+  ],
+  "employment_form": {
+   "id": "FULL",
+   "name": "Полная"
+  },
+  "experience": {
+   "id": "between1And3",
+   "name": "От 1 года до 3 лет"
+  },
+  "professional_roles": [
+   {
+    "id": "34",
+    "name": "Дизайнер, художник"
+   }
+  ],
+  "snippet": {
+   "requirement": "Опыт работы с 2D-графикой и цифровой иллюстрацией от 2 лет. Уверенное владение Figma, Adobe Photoshop и Illustrator или...",
+   "responsibility": "Работать совместно с арт-директором, дизайнерами, аниматорами и <highlighttext>разработчиками</highlighttext>. Стилизованных персонажей. Игровых предметов, объектов и иконок. Игровых иллюстраций. "
+  },
+  "alternate_url": "https://hh.ru/vacancy/139010828?tech_source=api"
  },
  {
-  "id": "111",
-  "name": "ML инженер",
-  "employer": {"id": "11", "name": "Лаборатория Л", "logo_url": null},
-  "area": {"id": "1", "name": "Москва"},
-  "salary": {"from": 250000, "to": 350000, "currency": "RUR", "is_gross": true},
-  "published_at": "2026-11-09T12:00:00+0300",
-  "created_at": "2026-11-09T12:00:00+0300",
-  "archived": false,
-  "alternate_url": "https://hh.ru/vacancy/111",
-  "snippet": {
-   "requirement": "Python, PyTorch, scikit-learn, pandas",
-   "responsibility": "Docker, обучение моделей, highload"
+  "id": "139883282",
+  "name": "Backend Senior game dev (в офис Челябинск)",
+  "employer": {
+   "id": "13001622",
+   "name": "Урал Регион Медиа"
   },
-  "schedule": {"id": "fullDay", "name": "Полный день"},
-  "employment": {"id": "full", "name": "Полная занятость"},
-  "professional_roles": [{"id": "113", "name": "Менеджер продукта"}],
-  "key_skills": [],
-  "work_format": ["REMOTE"]
+  "area": {
+   "id": "104",
+   "name": "Челябинск"
+  },
+  "salary_range": {
+   "from": 300000,
+   "to": null,
+   "currency": "RUR",
+   "gross": false,
+   "mode": {
+    "id": "MONTH",
+    "name": "За месяц"
+   },
+   "frequency": {
+    "id": "MONTHLY",
+    "name": "Раз в месяц"
+   }
+  },
+  "published_at": "2026-11-26T13:56:01+0300",
+  "archived": false,
+  "work_format": [
+   {
+    "id": "ON_SITE",
+    "name": "На месте работодателя"
+   }
+  ],
+  "work_schedule_by_days": [
+   {
+    "id": "FIVE_ON_TWO_OFF",
+    "name": "5/2"
+   }
+  ],
+  "employment_form": {
+   "id": "FULL",
+   "name": "Полная"
+  },
+  "experience": {
+   "id": "between3And6",
+   "name": "От 3 до 6 лет"
+  },
+  "professional_roles": [
+   {
+    "id": "96",
+    "name": "Программист, разработчик"
+   }
+  ],
+  "snippet": {
+   "requirement": "Глубокое знание PHP, включая современные возможности (мы используем 8.5). Уверенное знание JavaScript/TypeScript и способность самостоятельно вносить изменения во...",
+   "responsibility": "Взаимодействие с другими <highlighttext>разработчиками</highlighttext> для интеграции игровых функций. Пример первой задачи: добавить много игровых предметов, вникнув в игру и улучшив..."
+  },
+  "alternate_url": "https://hh.ru/vacancy/139883282?tech_source=api"
  },
  {
-  "id": "112",
-  "name": "Python разработчик",
-  "employer": {"id": "12", "name": "Софт М", "logo_url": null},
-  "area": {"id": "66", "name": "Самара"},
-  "salary": {"from": 130000, "to": 180000, "currency": "RUR", "is_gross": false},
-  "published_at": "2026-10-01T12:00:00+0300",
-  "created_at": "2026-10-01T12:00:00+0300",
-  "archived": true,
-  "alternate_url": "https://hh.ru/vacancy/112",
-  "snippet": {
-   "requirement": "Python, Flask, PostgreSQL",
-   "responsibility": "Поддержка legacy-сервисов"
+  "id": "139872982",
+  "name": "Системный администратор / Junior DevOps",
+  "employer": {
+   "id": "1276080",
+   "name": "Генотек"
   },
-  "schedule": {"id": "fullDay", "name": "Полный день"},
-  "employment": {"id": "full", "name": "Полная занятость"},
-  "professional_roles": [{"id": "96", "name": "Программист"}],
-  "key_skills": [],
-  "work_format": ["OFFICE"]
- },
- {
-  "id": "101",
-  "name": "Senior Python разработчик",
-  "employer": {"id": "1", "name": "Технологии А", "logo_url": null},
-  "area": {"id": "1", "name": "Москва"},
-  "salary": {"from": 250000, "to": 350000, "currency": "RUR", "is_gross": true},
-  "published_at": "2026-10-05T10:00:00+0300",
-  "created_at": "2026-10-05T10:00:00+0300",
+  "area": {
+   "id": "1",
+   "name": "Москва"
+  },
+  "salary_range": {
+   "from": null,
+   "to": 140000,
+   "currency": "RUR",
+   "gross": false,
+   "mode": {
+    "id": "MONTH",
+    "name": "За месяц"
+   },
+   "frequency": null
+  },
+  "published_at": "2026-11-26T10:38:40+0300",
   "archived": false,
-  "alternate_url": "https://hh.ru/vacancy/101",
-  "snippet": {
-   "requirement": "Опыт разработки на Python, знание FastAPI и PostgreSQL",
-   "responsibility": "Писать сервисы, собирать их в Docker, работать с Kafka"
+  "work_format": [
+   {
+    "id": "ON_SITE",
+    "name": "На месте работодателя"
+   }
+  ],
+  "work_schedule_by_days": [
+   {
+    "id": "FIVE_ON_TWO_OFF",
+    "name": "5/2"
+   }
+  ],
+  "employment_form": {
+   "id": "FULL",
+   "name": "Полная"
   },
-  "schedule": {"id": "fullDay", "name": "Полный день"},
-  "employment": {"id": "full", "name": "Полная занятость"},
-  "professional_roles": [{"id": "96", "name": "Программист"}],
-  "key_skills": [{"id": "413", "name": "Python"}],
-  "work_format": ["OFFICE"]
+  "experience": {
+   "id": "between1And3",
+   "name": "От 1 года до 3 лет"
+  },
+  "professional_roles": [
+   {
+    "id": "160",
+    "name": "DevOps-инженер"
+   }
+  ],
+  "snippet": {
+   "requirement": "Опыт работы системным администратором Linux от 1 года. Уверенное администрирование Linux (Ubuntu/Debian). Опыт настройки сервисов и диагностики неисправностей. ",
+   "responsibility": "Автоматизировать рутинные задачи с помощью Bash и Python. Взаимодействовать с <highlighttext>разработчиками</highlighttext>, аналитиками и биоинформатиками по вопросам инфраструктуры. Участие в научных..."
+  },
+  "alternate_url": "https://hh.ru/vacancy/139872982?tech_source=api"
  }
 ]

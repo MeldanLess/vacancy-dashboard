@@ -40,6 +40,11 @@ def vacancy_text(vacancy: dict[str, Any]) -> str:
     Складываются название, требования, обязанности, ключевые навыки и роли:
     стек часто упоминается не в названии, а в требованиях, а иногда — только
     в описании обязанностей.
+
+    В поисковом ответе hh.ru полного описания нет — вместо него приходит
+    `snippet` с обрезанными требованиями и обязанностями. Этого достаточно
+    для поиска технологий, и это единственный текст, который доступен без
+    дополнительного запроса на каждую вакансию.
     """
     snippet = vacancy.get("snippet") or {}
     skills = vacancy.get("key_skills") or []
@@ -54,32 +59,71 @@ def vacancy_text(vacancy: dict[str, Any]) -> str:
     return features.normalize_text(" ".join(part for part in parts if part))
 
 
+def _salary_object(vacancy: dict[str, Any]) -> dict[str, Any]:
+    """Зарплата вакансии.
+
+    В поисковом ответе API поле называется `salary_range`, в карточке
+    вакансии — `salary`. Берём первое, что нашлось: разница в названии поля
+    не должна превращаться в «зарплаты не найдены».
+    """
+    for key in ("salary", "salary_range"):
+        value = vacancy.get(key)
+        if isinstance(value, dict) and value:
+            return value
+    return {}
+
+
 def _salary_parts(salary: dict[str, Any] | None) -> tuple[float | None, float | None, bool]:
     """Зарплата «на руки», потолок и признак «грязная».
 
     Делим на 1,13 только «грязные» суммы: чистая зарплата уже указана «на
     руки», и деление на НДФЛ занизило бы её на 13%.
+
+    Признак «грязная» называется по-разному в разных ответах API: `is_gross`
+    в старом формате и `gross` в нынешнем. Понимаются оба.
     """
     if not salary:
         return None, None, False
     lower = salary.get("from")
     upper = salary.get("to")
-    is_gross = bool(salary.get("is_gross"))
+    is_gross = bool(salary.get("gross", salary.get("is_gross")))
     divisor = NET_DIVISOR if is_gross else 1.0
     lower_net = lower / divisor if isinstance(lower, (int, float)) else None
     upper_net = upper / divisor if isinstance(upper, (int, float)) else None
     return lower_net, upper_net, is_gross
 
 
+def _salary_currency(salary: dict[str, Any]) -> str:
+    """Валюта зарплаты.
+
+    В новом формате API валюта — строка (`"RUR"`), в некоторых ответах —
+    объект с кодом. Берём код, если он есть.
+    """
+    currency = salary.get("currency")
+    if isinstance(currency, dict):
+        return str(currency.get("code") or "")
+    return str(currency or "")
+
+
+def _named(value: Any) -> str:
+    """Название из поля, которое бывает словарём или списком словарей."""
+    if isinstance(value, dict):
+        return str(value.get("name") or "")
+    if isinstance(value, list):
+        names = [str(item.get("name") or "") for item in value if isinstance(item, dict)]
+        return ", ".join(name for name in names if name)
+    return ""
+
+
 def vacancy_to_row(vacancy: dict[str, Any]) -> dict[str, Any]:
     """Одна вакансия → одна строка таблицы."""
     employer = vacancy.get("employer") or {}
     area = vacancy.get("area") or {}
-    salary = vacancy.get("salary") or {}
+    salary = _salary_object(vacancy)
     text = vacancy_text(vacancy)
 
     salary_net, salary_upper_net, is_gross = _salary_parts(salary)
-    currency = salary.get("currency") or ""
+    currency = _salary_currency(salary)
 
     return {
         "id": str(vacancy.get("id") or ""),
@@ -89,8 +133,9 @@ def vacancy_to_row(vacancy: dict[str, Any]) -> dict[str, Any]:
         "city_group": features.normalize_city(area.get("name")),
         "work_format": features.normalize_work_format(vacancy.get("work_format")),
         "grade": features.extract_grade(vacancy.get("name") or ""),
-        "schedule": (vacancy.get("schedule") or {}).get("name") or "",
-        "employment": (vacancy.get("employment") or {}).get("name") or "",
+        "experience": features.extract_experience(vacancy.get("experience")),
+        "schedule": _named(vacancy.get("schedule")) or _named(vacancy.get("work_schedule_by_days")),
+        "employment": _named(vacancy.get("employment")) or _named(vacancy.get("employment_form")),
         "salary_net": salary_net,
         "salary_upper_net": salary_upper_net,
         "salary_is_gross": is_gross,

@@ -205,7 +205,7 @@ def experience_chart(table: pd.DataFrame, total: int) -> plt.Figure:
     figure, axes = plt.subplots(1, 2, figsize=FIGURE_SIZE)
     figure.patch.set_facecolor(SURFACE)
     figure.suptitle(
-        f"Уровень должности: медиана «на руки» и удалённая работа (n = {total})",
+        f"Требуемый опыт: медиана «на руки» и удалённая работа (n = {total})",
         fontsize=15,
         color=INK,
         y=0.98,
@@ -226,7 +226,7 @@ def experience_chart(table: pd.DataFrame, total: int) -> plt.Figure:
             axis.set_axis_off()
         return figure
 
-    left.bar(plotted["Уровень"], plotted["Медиана, ₽"], color=SERIES[0], width=0.6)
+    left.bar(plotted["Опыт"], plotted["Медиана, ₽"], color=SERIES[0], width=0.6)
     biggest = max(plotted["Медиана, ₽"])
     for position, row in plotted.iterrows():
         left.text(
@@ -244,7 +244,7 @@ def experience_chart(table: pd.DataFrame, total: int) -> plt.Figure:
     left.grid(axis="y", visible=False)
     left.set_axisbelow(True)
 
-    right.bar(table["Уровень"], table["Удалённо, %"], color=SERIES[1], width=0.6)
+    right.bar(table["Опыт"], table["Удалённо, %"], color=SERIES[1], width=0.6)
     for position, row in table.iterrows():
         right.text(
             position,

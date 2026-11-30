@@ -20,6 +20,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -42,6 +43,29 @@ if str(ROOT / "scripts") not in sys.path:
 import render_results  # noqa: E402
 
 from vacancy_dashboard import collect, pipeline  # noqa: E402
+
+
+def load_env_file(path: Path) -> list[str]:
+    """Читает `.env` в окружение. Переменные окружения важнее файла.
+
+    Файл нужен, чтобы токен не приходилось вводить в командной строке: там он
+    остаётся в истории shell и попадает в журнал терминала. Файл `.env`
+    перечислен в `.gitignore` и в репозиторий не попадает.
+    """
+    if not path.exists():
+        return []
+    loaded: list[str] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#") or "=" not in stripped:
+            continue
+        key, _, value = stripped.partition("=")
+        key = key.strip()
+        if not key or key in os.environ:
+            continue
+        os.environ[key] = value.strip()
+        loaded.append(key)
+    return loaded
 
 
 def under_root(path: str) -> Path:
@@ -71,6 +95,22 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--readme", default="README.md", help="README, который править.")
     parser.add_argument(
+        "--only-with-salary",
+        action="store_true",
+        help="Оставить только вакансии с указанной зарплатой.",
+    )
+    parser.add_argument(
+        "--period",
+        type=int,
+        default=None,
+        help="Только вакансии за последние N дней.",
+    )
+    parser.add_argument(
+        "--details",
+        action="store_true",
+        help="Добрать подробные карточки: полное описание и ключевые навыки.",
+    )
+    parser.add_argument(
         "--skip-collect",
         action="store_true",
         help="Не собирать заново, а посчитать по уже скачанной выгрузке.",
@@ -88,9 +128,21 @@ def main(argv: list[str] | None = None) -> int:
     readme = under_root(args.readme)
     source.parent.mkdir(parents=True, exist_ok=True)
 
+    # Токен приложения hh.ru лежит в `.env` рядом с репозиторием: вводить его
+    # в командной строке не нужно — там он остался бы в истории shell.
+    loaded = load_env_file(ROOT / ".env")
+    if loaded:
+        print(f"Прочитано из .env: {', '.join(loaded)}")
+
     if not args.skip_collect:
         print(f"Собираем вакансии: запрос «{args.text}», страниц — {args.pages}…")
-        settings = collect.settings_from_env(text=args.text, max_pages=args.pages)
+        settings = collect.settings_from_env(
+            text=args.text,
+            max_pages=args.pages,
+            only_with_salary=args.only_with_salary,
+            period_days=args.period,
+            with_details=args.details,
+        )
         try:
             vacancies = collect.collect(settings)
         except collect.CollectError as error:
@@ -109,6 +161,13 @@ def main(argv: list[str] | None = None) -> int:
     pipeline.run(source, output_dir, figures_dir)
 
     print("Вписываем раздел «Результаты» в README…")
+    # Условия выборки — часть правды о числах, поэтому они попадают в
+    # заголовок раздела, а не остаются в истории команд.
+    notes = []
+    if args.only_with_salary:
+        notes.append("только вакансии с указанной зарплатой")
+    if args.period:
+        notes.append(f"за последние {args.period} дней")
     code = render_results.main(
         [
             "--input",
@@ -121,6 +180,8 @@ def main(argv: list[str] | None = None) -> int:
             str(figures_dir),
             "--write-readme",
             str(readme),
+            "--params-note",
+            ", ".join(notes),
             *(["--allow-fixture"] if args.allow_fixture else []),
         ]
     )

@@ -65,26 +65,30 @@ class TestGeography:
 
 
 class TestExperience:
-    """Третий вопрос: уровень должности."""
+    """Третий вопрос: требуемый опыт."""
 
-    def test_уровни_без_вакансий_не_показываются(self, sample_frame) -> None:
+    def test_группы_без_вакансий_не_показываются(self, sample_frame) -> None:
         result, _ = analysis.question_experience(sample_frame)
-        assert "Lead" not in list(result.table["Уровень"])
+        assert set(result.table["Опыт"]) <= set(config.EXPERIENCE_ORDER)
 
-    def test_неизвестный_уровень_не_в_таблице(self, sample_frame) -> None:
+    def test_неизвестный_опыт_не_в_таблице(self, sample_frame) -> None:
         result, _ = analysis.question_experience(sample_frame)
-        assert config.GRADE_UNKNOWN not in list(result.table["Уровень"])
+        assert config.EXPERIENCE_UNKNOWN not in list(result.table["Опыт"])
 
     def test_в_таблице_есть_общее_число_вакансий(self, sample_frame) -> None:
         result, _ = analysis.question_experience(sample_frame)
         assert "Всего" in result.table.columns
-        # Сумма по уровням равна числу вакансий с названным уровнем.
-        known = int((sample_frame["grade"] != config.GRADE_UNKNOWN).sum())
+        # Сумма по группам равна числу вакансий с указанным опытом.
+        known = int((sample_frame["experience"] != config.EXPERIENCE_UNKNOWN).sum())
         assert int(result.table["Всего"].sum()) == known
 
-    def test_текст_объясняет_неизвестный_уровень(self, sample_frame) -> None:
+    def test_текст_объясняет_неизвестный_опыт(self, sample_frame) -> None:
         result, _ = analysis.question_experience(sample_frame)
         assert "не указан" in result.text
+
+    def test_текст_говорит_откуда_взялся_опыт(self, sample_frame) -> None:
+        result, _ = analysis.question_experience(sample_frame)
+        assert "experience" in result.text
 
     def test_малые_группы_помечены(self, sample_frame) -> None:
         result, _ = analysis.question_experience(sample_frame)
@@ -99,7 +103,9 @@ class TestSummary:
         assert summary["вакансий"] == len(sample_frame)
         assert summary["с зарплатой"] == len(clean.salary_frame(sample_frame))
         assert summary["без зарплаты"] == len(sample_frame) - len(clean.salary_frame(sample_frame))
-        assert summary["период"] == "2026-10 — 2026-11"
+        # Период — по московскому времени, как и всё остальное время.
+        months = sorted(sample_frame["published_month"].unique())
+        assert summary["период"] == f"{months[0]} — {months[-1]}"
 
 
 class TestPlural:
