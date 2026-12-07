@@ -11,6 +11,9 @@
 
 services:
   dashboard:
+    # Пока образ не опубликован в реестре, его нужно собрать на сервере:
+    #   docker compose -f docker-compose.prod.yml build dashboard
+    build: .
     image: ${DASHBOARD_IMAGE:-vacancy-dashboard:latest}
     container_name: vacancy-dashboard
     restart: unless-stopped
