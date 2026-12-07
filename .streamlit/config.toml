@@ -1,0 +1,20 @@
+# Настройки Streamlit — одинаковые на любом хостинге.
+#
+# Файл в репозитории: приложение выглядит так же локально и в Streamlit
+# Community Cloud, и цвета совпадают с палитрой графиков.
+
+[theme]
+base = "light"
+primaryColor = "#2a78d6"
+backgroundColor = "#fcfcfb"
+secondaryBackgroundColor = "#f4f4f1"
+textColor = "#0b0b0b"
+font = "sans serif"
+
+[server]
+# Один запуск — одна страница: так приложение не перезапускает сбор данных
+# при каждом взаимодействии.
+headless = true
+
+[browser]
+gatherUsageStats = false

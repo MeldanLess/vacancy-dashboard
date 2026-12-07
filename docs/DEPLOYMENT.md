@@ -1,18 +1,50 @@
 # Развёртывание дашборда
 
-Документ описывает выкладку на VPS: Docker Compose, systemd и nginx.
+Два способа. Первый — бесплатный и занимает десять минут: Streamlit
+Community Cloud. Второй — VPS с Docker Compose, systemd и nginx; он даёт
+больше контроля и историю, которую можно защитить на собеседовании.
+
+## Способ 1: Streamlit Community Cloud (бесплатно, без сервера)
+
+Приложение само достаёт данные: если файла выгрузки нет, а в секретах
+лежит токен приложения hh.ru, дашборд собирает вакансии при открытии
+страницы и кэширует их на час. Поэтому файл выгрузки в репозиторий не
+нужен — он большой и устаревает.
+
+1. Открыть [share.streamlit.io](https://share.streamlit.io) → **Create new app**
+   → **Deploy from a GitHub repository**.
+2. Подключить GitHub (Streamlit попросит разрешение на чтение репозиториев) и
+   выбрать **`MeldanLess/vacancy-dashboard`**, ветку **`main`**.
+3. В поле **Main file path** указать `app/dashboard.py`.
+4. **Deploy**. Сборка занимает пару минут: ставится Python 3.12 и
+   зависимости из `requirements.txt`.
+5. В Secrets приложения (кнопка **Settings → Secrets**) добавить:
+
+   ```
+   HH_TOKEN = "ваш access-токен hh.ru"
+   ```
+
+   Токен выдаёт [dev.hh.ru/admin](https://dev.hh.ru/admin) для одобренного
+   приложения. Он нужен, чтобы API hh.ru отдал вакансии: анонимно он не
+   отдаёт.
+
+Без токена приложение поднимется, но покажет синтетическую фикстуру и
+честно предупредит об этом — рыночные числа из фикстуры использовать нельзя.
+
+## Способ 2: VPS, Docker Compose, systemd и nginx
+
 Схема та же, что у `rest-api`, — одна и та же мысль про два проекта:
 **приложение не публикует себя наружу само**, его выпускает nginx с
 сертификатом, а systemd знает, как его поднять и перезапустить.
 
-## Что должно быть на сервере
+### Что должно быть на сервере
 
 - Ubuntu 22.04 или новее;
 - Docker Engine с плагином Compose (`docker compose`, не `docker-compose`);
 - nginx и certbot;
 - домен или поддомен для дашборда, например `dashboard.example.ru`.
 
-## 1. Код и каталог данных
+## 1. Код и каталог данных (способ 2)
 
 ```bash
 sudo git clone https://github.com/MeldanLess/vacancy-dashboard.git /opt/vacancy-dashboard
@@ -23,7 +55,7 @@ sudo chown -R 10001:10001 /opt/vacancy-dashboard/data/raw
 Каталог `data/raw` принадлежит пользователю `10001` — под ним работает
 контейнер, и таймер обновления пишет туда выгрузку.
 
-## 2. Образ
+## 2. Образ (способ 2)
 
 Образ публикуется в GitHub Container Registry при отправке тега:
 
@@ -37,7 +69,7 @@ docker compose -f docker-compose.prod.yml pull
 docker build -t vacancy-dashboard:latest .
 ```
 
-## 3. Первая выгрузка
+## 3. Первая выгрузка (способ 2)
 
 Дашборд без выгрузки показывает синтетическую фикстуру и честно
 предупреждает об этом. Настоящие числа появляются после сбора:
@@ -53,7 +85,7 @@ docker compose -f docker-compose.prod.yml exec -T dashboard \
 страницу, между страницами стоит пауза, а при 429 сборщик ждёт столько,
 сколько просит сервер.
 
-## 4. systemd
+## 4. systemd (способ 2)
 
 ```bash
 sudo cp deploy/vacancy-dashboard.service /etc/systemd/system/
@@ -64,7 +96,7 @@ sudo systemctl enable --now vacancy-dashboard
 Юнит управляет compose-стеком: `systemctl reload vacancy-dashboard`
 подтянет новый образ и перезапустит контейнер.
 
-## 5. nginx и сертификат
+## 5. nginx и сертификат (способ 2)
 
 ```bash
 sudo cp deploy/nginx.conf /etc/nginx/sites-available/vacancy-dashboard
@@ -88,7 +120,7 @@ curl -s https://dashboard.example.ru/_stcore/health
 docker compose -f docker-compose.prod.yml ps
 ```
 
-## 6. Ежедневное обновление выгрузки
+## 6. Ежедневное обновление выгрузки (способ 2)
 
 ```bash
 sudo cp deploy/vacancy-dashboard-refresh.service /etc/systemd/system/
