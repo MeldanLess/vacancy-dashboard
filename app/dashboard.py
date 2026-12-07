@@ -40,6 +40,15 @@ FIXTURE = ROOT / "tests" / "fixtures" / "vacancies_sample.json"
 # открывают на своей выгрузке, а тест — на фикстуре.
 DATA_ENV = "VACANCY_DASHBOARD_DATA"
 
+#: Запрос, по которому дашборд собирает данные сам, если файла выгрузки нет.
+LIVE_QUERY = "разработчик"
+
+#: Сколько страниц забирать при сборе на лету.
+LIVE_PAGES = 20
+
+#: Сколько секунд хранить собранные данные в кэше Streamlit.
+CACHE_SECONDS = 3600
+
 
 def load_frame(path: Path) -> pd.DataFrame:
     """Выгрузка вакансий → таблица без архивных."""
@@ -64,6 +73,74 @@ def data_source() -> tuple[Path, bool]:
     if RAW_DEFAULT.exists():
         return RAW_DEFAULT, True
     return FIXTURE, False
+
+
+def token_from_secrets() -> str | None:
+    """Токен приложения hh.ru из окружения или из секретов хостинга.
+
+    Streamlit Community Cloud хранит секреты в `secrets.toml` — токен кладёт
+    туда владелец приложения. Без токена API hh.ru не отдаёт вакансии
+    анонимно, и дашборду остаётся синтетическая фикстура.
+    """
+    token = os.environ.get("HH_TOKEN")
+    if token:
+        return token
+    try:
+        secret = st.secrets.get("HH_TOKEN")
+    except Exception:  # noqa: BLE001 — секретов может не быть вовсе
+        return None
+    return str(secret) if secret else None
+
+
+@st.cache_data(ttl=CACHE_SECONDS, show_spinner="Собираю вакансии с hh.ru…")
+def collect_live(token: str, pages: int) -> list[dict]:
+    """Собирает вакансии прямо сейчас — для дашборда на чужом хостинге.
+
+    Файл выгрузки в репозиторий не попадает: он большой и устаревает. Поэтому
+    приложение умеет собрать данные само — токен приложения hh.ru хранится в
+    секретах хостинга, а кэш не даёт спрашивать API на каждый перезапуск
+    сессии.
+    """
+    settings = collect.settings_from_env(text=LIVE_QUERY, max_pages=pages, token=token)
+    return collect.collect(settings)
+
+
+def resolve_data() -> tuple[Path, bool, str]:
+    """Откуда взялись данные: файл, только что собранные или фикстура.
+
+    Возвращает путь, признак «данные настоящие» и пояснение для читателя.
+    """
+    path, is_real = data_source()
+    if is_real and path.exists():
+        return path, True, f"Данные: {path}"
+
+    token = token_from_secrets()
+    if token:
+        try:
+            vacancies = collect_live(token, LIVE_PAGES)
+        except collect.CollectError as error:
+            return FIXTURE, False, f"Собрать выгрузку не удалось: {error}"
+        if vacancies:
+            target = RAW_DEFAULT
+            target.parent.mkdir(parents=True, exist_ok=True)
+            collect.save(vacancies, target)
+            return (
+                target,
+                True,
+                (
+                    f"Выгрузка собрана при открытии страницы: {len(vacancies)} вакансий, "
+                    f"запрос «{LIVE_QUERY}»"
+                ),
+            )
+
+    return (
+        FIXTURE,
+        False,
+        "Настоящей выгрузки нет — приложение показывает синтетическую фикстуру. "
+        "Числа оттуда нельзя использовать в резюме: сначала выполните сбор "
+        "(`python -m vacancy_dashboard.collect`) или добавьте токен приложения "
+        "hh.ru в секреты хостинга.",
+    )
 
 
 def sidebar(frame: pd.DataFrame) -> pd.DataFrame:
@@ -105,18 +182,14 @@ def main() -> None:
     st.set_page_config(page_title="Вакансии hh.ru: три вопроса", layout="wide")
     st.title("Вакансии hh.ru: три вопроса к рынку")
 
-    path, is_real = data_source()
+    path, is_real, note = resolve_data()
     if not path.exists():
         st.error(f"Файл с данными не найден: {path}")
         return
     if not is_real:
-        st.warning(
-            "Настоящей выгрузки нет — приложение показывает синтетическую фикстуру. "
-            "Числа оттуда нельзя использовать в резюме: сначала выполните сбор "
-            "(`python -m vacancy_dashboard.collect`).",
-            icon="⚠️",
-        )
-    st.caption(f"Данные: {path}")
+        st.warning(note, icon="⚠️")
+    else:
+        st.caption(note)
 
     frame = load_frame(path)
     if frame.empty:
